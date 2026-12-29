@@ -5,16 +5,26 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f5;color:#14201b}
-header{background:#0b3d2e;color:#fff;padding:16px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
-main{max-width:560px;margin:0 auto;padding:16px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}input,select{width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:10px;font-size:16px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#0b8f63;color:#fff;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
-button:disabled{background:#9db8ae;cursor:not-allowed}.sec{background:#e8efec;color:#0b3d2e}
-.prod{border-top:1px solid #e5ebe8;padding:12px 0}.prod:first-of-type{border-top:0}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.badge{display:inline-block;background:#e8efec;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-.msg{font-size:14px;margin-top:10px;white-space:pre-wrap}.err{color:#b00020}.ok{color:#0b8f63}.hidden{display:none}
-small{color:#5a6b63}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef3f1;color:#14201b}
+header{background:linear-gradient(135deg,#0b3d2e,#0b8f63);color:#fff;padding:20px 16px 16px}header h1{margin:0;font-size:22px;letter-spacing:.4px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
+main{max-width:620px;margin:0 auto;padding:14px 14px 90px}.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(11,61,46,.10)}
+h2{margin:2px 0 10px;font-size:18px}label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#33524a}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #cbd5d1;border-radius:11px;font-size:16px;background:#fff;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #0b8f63;border-color:#0b8f63}
+button{width:100%;padding:13px;border:0;border-radius:11px;background:#0b8f63;color:#fff;font-size:16px;font-weight:700;margin-top:12px;cursor:pointer}
+button:active{transform:scale(.99)}button:disabled{background:#9db8ae;cursor:not-allowed}
+.sec{background:#e8efec;color:#0b3d2e}.danger{background:#fdecec;color:#b00020}.mini{width:auto;padding:9px 14px;font-size:14px;margin-top:8px}
+.item{border:1.5px solid #e3ebe7;border-radius:14px;padding:13px;margin:12px 0;background:#fbfdfc}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.badge{display:inline-block;background:#e8efec;color:#0b3d2e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.badge.pub{background:#d9f2e6;color:#067a52}.badge.bor{background:#fff1d6;color:#8a5a00}.badge.ago{background:#fdecec;color:#b00020}.badge.off{background:#eceff1;color:#546e7a}
+.msg{font-size:14px;margin-top:10px;white-space:pre-wrap}.err{color:#b00020}.ok{color:#067a52;font-weight:600}.hidden{display:none}
+small{color:#5a6b63}.nota{background:#fff8e6;border:1.5px solid #f0d48a;border-radius:12px;padding:11px;font-size:14px;margin:10px 0}
+.tabs.hidden{display:none}.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid #dfe8e3;display:flex;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;color:#5a6b63;border-radius:0;margin:0;padding:12px 2px;font-size:13px;font-weight:700}
+.tabs button.activa{color:#0b8f63;box-shadow:inset 0 3px 0 #0b8f63}
+.foto{width:100%;max-height:210px;object-fit:cover;border-radius:12px;margin-top:8px;background:#e8efec}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-top:12px}.check input{width:22px;height:22px;flex:none}
+.titulo{display:flex;justify-content:space-between;align-items:center;gap:8px}.titulo strong{font-size:17px}
 </style></head><body>
 <header><h1>SAMU RESTAURANT</h1><p>Administración · entorno de pruebas · datos ficticios</p></header>
 <main>
@@ -26,23 +36,74 @@ small{color:#5a6b63}
 <p id="loginMsg" class="msg"></p>
 <small>Cuentas de prueba: gerente A, gerente B y mesero A (contraseña de prueba compartida).</small>
 </section>
+
 <section id="panel" class="hidden">
 <div class="card"><div class="row"><div><strong id="quien"></strong><br><small id="ctx"></small></div>
 <span class="badge" id="rol"></span></div>
+<p id="soloLectura" class="nota hidden">Tu rol es de solo lectura en esta pantalla. El servidor también rechaza cambios.</p>
 <button id="btnSalir" class="sec">Cerrar sesión</button></div>
-<div class="card"><h2>Platillos de mi restaurante</h2><div id="lista">Cargando…</div><p id="msg" class="msg"></p></div>
-<div class="card" id="agregar"><h2>Agregar platillo</h2>
-<label>Nombre</label><input id="nuevoNombre">
-<label>Precio</label><input id="nuevoPrecio" type="number" min="0" step="0.01">
-<button id="btnAgregar">Agregar platillo</button></div>
+<p id="msg" class="msg"></p>
+
+<div id="tab-platillos">
+<div class="card"><h2>🍽️ Platillos de mi restaurante</h2><div id="listaPlatillos">Cargando…</div></div>
+<div class="card"><h2>Agregar platillo</h2>
+<label>Nombre</label><input id="npNombre" placeholder="Ej. Pasticho de berenjena">
+<label>Precio ($)</label><input id="npPrecio" type="number" min="0" step="0.01" inputmode="decimal">
+<label>Descripción</label><textarea id="npDesc" rows="2" placeholder="Qué lleva, tamaño, etc."></textarea>
+<label>Categoría</label><select id="npCategoria"></select>
+<label>Estación (dónde se prepara)</label><select id="npEstacion">
+<option value="cocina">Cocina</option><option value="parrilla">Parrilla</option>
+<option value="barra">Barra</option><option value="caja">Caja</option></select>
+<label>Foto (cámara o galería)</label><input id="npFoto" type="file" accept="image/*">
+<img id="npPreview" class="foto hidden" alt="Vista previa">
+<label class="check"><input type="checkbox" id="npPublicado"> Publicar en el menú del cliente</label>
+<small>Si no marcas publicar, queda como borrador y el cliente no lo ve.</small>
+<button id="btnAgregarPlatillo">Agregar platillo</button></div>
+</div>
+
+<div id="tab-categorias" class="hidden">
+<div class="card"><h2>🗂️ Categorías del menú</h2><div id="listaCategorias">Cargando…</div></div>
+<div class="card"><h2>Agregar categoría</h2>
+<label>Nombre</label><input id="ncNombre" placeholder="Ej. Entradas, Platos fuertes, Bebidas">
+<label>Orden en el menú</label><input id="ncOrden" type="number" value="0">
+<button id="btnAgregarCategoria">Agregar categoría</button></div>
+</div>
+
+<div id="tab-empleados" class="hidden">
+<div class="card"><h2>👥 Empleados</h2>
+<div class="nota">Aquí registras a tu personal (Juan, Benito, cocina, caja…) con su rol, para saber quién atiende y repartir propinas. <strong>Crear el acceso de entrada (correo y contraseña) lo activa el administrador del sistema</strong> por seguridad; el registro del empleado sí queda guardado desde ya.</div>
+<div id="listaEmpleados">Cargando…</div></div>
+<div class="card"><h2>Registrar empleado</h2>
+<label>Nombre</label><input id="neNombre" placeholder="Ej. Juan Pérez">
+<label>Rol</label><select id="neRol">
+<option value="mesero">Mesero</option><option value="cocina">Cocina</option>
+<option value="parrilla">Parrilla</option><option value="caja">Caja</option>
+<option value="gerente">Gerente</option></select>
+<button id="btnAgregarEmpleado">Registrar empleado</button></div>
+</div>
+
+<div id="tab-mesas" class="hidden">
+<div class="card"><h2>🪑 Mesas</h2><div id="listaMesas">Cargando…</div></div>
+<div class="card"><h2>Agregar mesa</h2>
+<label>Número de mesa</label><input id="nmNumero" type="number" min="1" max="999">
+<label>Zona</label><input id="nmZona" placeholder="Ej. Salón, Terraza, Barra">
+<button id="btnAgregarMesa">Agregar mesa</button></div>
+</div>
 </section>
 </main>
+<nav id="tabs" class="tabs hidden">
+<button data-tab="platillos" class="activa">🍽️ Platillos</button>
+<button data-tab="categorias">🗂️ Categorías</button>
+<button data-tab="empleados">👥 Empleados</button>
+<button data-tab="mesas">🪑 Mesas</button>
+</nav>
 <script>
 const URL_SB="https://rifszhqkchnlnfiaxrlr.supabase.co";
 const KEY="sb_publishable_lBRQx8Wkx8n8sQal5EIxfw_Nn3BVjok";
 const $=id=>document.getElementById(id);
 let sesion=null;try{sesion=JSON.parse(localStorage.getItem("samu_admin_sesion")||"null")}catch(e){}
-let miRol=null,miRest=null;
+let miRol=null,miRest=null,categorias=[];
+const esGerente=()=>miRol==="gerente"||miRol==="superadmin";
 function decodeJwt(t){try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))}catch(e){return{}}}
 async function api(path,opts={}){
  const h={"apikey":KEY,"Content-Type":"application/json","Prefer":"return=representation"};
@@ -50,6 +111,12 @@ async function api(path,opts={}){
  const r=await fetch(URL_SB+path,{...opts,headers:h});
  const txt=await r.text();let data=null;try{data=JSON.parse(txt)}catch(e){}
  return{status:r.status,data};
+}
+function msg(t,ok){$("msg").textContent=t;$("msg").className="msg "+(ok?"ok":"err");window.scrollTo({top:0,behavior:"smooth"})}
+function resultado(s,data,okTxt){
+ if(s>=300){msg("Rechazado por servidor "+s+": "+(data?.message||"")+" ("+(data?.code||"")+")",false);return false}
+ if(Array.isArray(data)&&!data.length){msg("Sin efecto: el servidor no permitió el cambio (0 filas).",false);return false}
+ msg(okTxt,true);return true;
 }
 async function refrescarSiHaceFalta(){
  if(!sesion)return;
@@ -60,38 +127,154 @@ async function refrescarSiHaceFalta(){
   else{sesion=null;localStorage.removeItem("samu_admin_sesion")}
  }
 }
-async function cargar(){
+async function subirFoto(file){
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+ const ruta=miRest+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+ const r=await fetch(URL_SB+"/storage/v1/object/fotos-menu/"+ruta,{method:"POST",
+  headers:{"apikey":KEY,"Authorization":"Bearer "+sesion.access_token,"Content-Type":file.type||"image/jpeg","x-upsert":"true"},body:file});
+ if(!r.ok){const t=await r.text();throw new Error("Foto no subida ("+r.status+"): "+t.slice(0,200)+" — puede faltar ejecutar la migración 005 (bucket fotos-menu).")}
+ return URL_SB+"/storage/v1/object/public/fotos-menu/"+ruta;
+}
+function opcionesCategoria(sel,valor){
+ sel.innerHTML='<option value="">Sin categoría</option>'+categorias.map(c=>`<option value="${c.id}">${c.nombre.replace(/</g,"&lt;")}</option>`).join("");
+ sel.value=valor??"";
+}
+async function cargarTodo(){
  await refrescarSiHaceFalta();
- if(!sesion){$("login").classList.remove("hidden");$("panel").classList.add("hidden");return}
+ if(!sesion){$("login").classList.remove("hidden");$("panel").classList.add("hidden");$("tabs").classList.add("hidden");return}
  const claims=decodeJwt(sesion.access_token),m=claims.app_metadata||{};
  miRol=m.rol||null;miRest=m.restaurante_id??null;
- $("login").classList.add("hidden");$("panel").classList.remove("hidden");
+ $("login").classList.add("hidden");$("panel").classList.remove("hidden");$("tabs").classList.remove("hidden");
  $("quien").textContent=sesion.user.email;
  $("ctx").textContent="Restaurante ID: "+(miRest??"sin asignar");
  $("rol").textContent=miRol||"sin rol";
- const esGerente=(miRol==="gerente"||miRol==="superadmin");
- $("btnAgregar").disabled=!esGerente;
- const{status,data}=await api("/rest/v1/productos?select=id,nombre,precio,publicado,agotado,restaurante_id&order=id");
- if(status>=300||!Array.isArray(data)){$("lista").innerHTML="";$("msg").textContent="Error "+status+": "+(data?.message||"");$("msg").className="msg err";return}
- $("lista").innerHTML=data.length?"":"<p>Sin platillos.</p>";
- data.forEach(p=>{
-  const div=document.createElement("div");div.className="prod";
-  div.innerHTML=`<strong></strong> <span class="badge">${p.publicado?"publicado":"borrador"}</span> ${p.agotado?'<span class="badge">agotado</span>':""}
-  <label>Precio</label><input type="number" min="0" step="0.01" value="${p.precio}" ${esGerente?"":"disabled"}>
-  <div class="row"><label><input type="checkbox" ${p.publicado?"checked":""} ${esGerente?"":"disabled"} style="width:auto"> Publicado</label>
-  <label><input type="checkbox" ${p.agotado?"checked":""} ${esGerente?"":"disabled"} style="width:auto"> Agotado</label></div>
-  <button ${esGerente?"":"disabled"}>Guardar</button>`;
-  div.querySelector("strong").textContent=p.nombre;
-  const[precio,pub,ago]=div.querySelectorAll("input");
-  div.querySelector("button").onclick=async()=>{
-   const{status:s,data:u}=await api("/rest/v1/productos?id=eq."+p.id,{method:"PATCH",body:JSON.stringify({precio:parseFloat(precio.value),publicado:pub.checked,agotado:ago.checked})});
-   $("msg").textContent=s>=300?("Rechazado por servidor "+s+": "+(u?.message||"")+" ("+(u?.code||"")+")"):(u.length?"Guardado: "+p.nombre:"Sin efecto: el servidor no permitió el cambio (0 filas).");
-   $("msg").className="msg "+(s>=300||!u.length?"err":"ok"); if(u&&u.length)cargar();
-  };
-  $("lista").appendChild(div);
- });
- if(!esGerente){$("msg").textContent="Rol "+(miRol||"")+" : solo lectura. El servidor también rechaza cambios.";$("msg").className="msg";}
+ $("soloLectura").classList.toggle("hidden",esGerente());
+ ["btnAgregarPlatillo","btnAgregarCategoria","btnAgregarEmpleado","btnAgregarMesa"].forEach(id=>$(id).disabled=!esGerente());
+ await cargarCategorias();await cargarPlatillos();await cargarEmpleados();await cargarMesas();
 }
+async function cargarCategorias(){
+ const{status,data}=await api("/rest/v1/categorias?select=id,nombre,orden&order=orden,id");
+ const cont=$("listaCategorias");
+ if(status>=300||!Array.isArray(data)){cont.innerHTML="<p class='err'>Error "+status+": "+(data?.message||"")+"</p>";categorias=[];return}
+ categorias=data;opcionesCategoria($("npCategoria"),$("npCategoria").value);
+ cont.innerHTML=data.length?"":"<p>Sin categorías todavía. Agrega la primera abajo.</p>";
+ data.forEach(c=>{
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<label>Nombre</label><input value="">
+  <label>Orden</label><input type="number">
+  <div class="row"><button class="mini">Guardar</button><button class="mini danger">Eliminar</button></div>`;
+  const[nom,ord]=div.querySelectorAll("input");nom.value=c.nombre;ord.value=c.orden??0;
+  const[bg,be]=div.querySelectorAll("button");
+  [nom,ord,bg,be].forEach(el=>el.disabled=!esGerente());
+  bg.onclick=async()=>{const{status:s,data:u}=await api("/rest/v1/categorias?id=eq."+c.id,{method:"PATCH",body:JSON.stringify({nombre:nom.value.trim(),orden:parseInt(ord.value)||0})});
+   if(resultado(s,u,"Categoría guardada: "+nom.value))cargarTodo();};
+  be.onclick=async()=>{if(!confirm("¿Eliminar categoría "+c.nombre+"? Los platillos con esta categoría pueden impedirlo."))return;
+   const{status:s,data:u}=await api("/rest/v1/categorias?id=eq."+c.id,{method:"DELETE"});
+   if(resultado(s,u,"Categoría eliminada."))cargarTodo();};
+  cont.appendChild(div);
+ });
+}
+async function cargarPlatillos(){
+ const{status,data}=await api("/rest/v1/productos?select=id,nombre,descripcion,precio,publicado,agotado,categoria_id,estacion,foto_url&order=id");
+ const cont=$("listaPlatillos");
+ if(status>=300||!Array.isArray(data)){cont.innerHTML="<p class='err'>Error "+status+": "+(data?.message||"")+"</p>";return}
+ cont.innerHTML=data.length?"":"<p>Sin platillos.</p>";
+ data.forEach(p=>{
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<div class="titulo"><strong></strong><span>
+   <span class="badge ${p.publicado?"pub":"bor"}">${p.publicado?"En menú del cliente":"Borrador (cliente no lo ve)"}</span>
+   ${p.agotado?'<span class="badge ago">Agotado</span>':""}</span></div>
+  ${p.foto_url?`<img class="foto" alt="Foto del platillo">`:""}
+  <label>Nombre</label><input class="f-nombre">
+  <label>Precio ($)</label><input class="f-precio" type="number" min="0" step="0.01" inputmode="decimal">
+  <label>Descripción</label><textarea class="f-desc" rows="2"></textarea>
+  <label>Categoría</label><select class="f-cat"></select>
+  <label>Estación</label><select class="f-est"><option value="cocina">Cocina</option><option value="parrilla">Parrilla</option><option value="barra">Barra</option><option value="caja">Caja</option></select>
+  <label>Cambiar foto (cámara o galería)</label><input class="f-foto" type="file" accept="image/*">
+  <img class="foto f-preview hidden" alt="Vista previa">
+  <label class="check"><input type="checkbox" class="f-pub"> Publicar en el menú del cliente</label>
+  <label class="check"><input type="checkbox" class="f-ago"> Agotado hoy</label>
+  <div class="row"><button class="mini b-guardar">Guardar</button><button class="mini danger b-eliminar">Eliminar</button></div>`;
+  div.querySelector("strong").textContent=p.nombre;
+  if(p.foto_url)div.querySelector("img.foto").src=p.foto_url;
+  const q=s=>div.querySelector(s);
+  q(".f-nombre").value=p.nombre;q(".f-precio").value=p.precio;q(".f-desc").value=p.descripcion||"";
+  opcionesCategoria(q(".f-cat"),p.categoria_id);q(".f-est").value=p.estacion||"cocina";
+  q(".f-pub").checked=!!p.publicado;q(".f-ago").checked=!!p.agotado;
+  q(".f-foto").onchange=e=>{const f=e.target.files[0];if(f){q(".f-preview").src=URL.createObjectURL(f);q(".f-preview").classList.remove("hidden")}};
+  div.querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=!esGerente());
+  q(".b-guardar").onclick=async()=>{
+   let foto_url=p.foto_url||"";
+   const f=q(".f-foto").files[0];
+   if(f){try{msg("Subiendo foto…",true);foto_url=await subirFoto(f)}catch(e){msg(e.message,false);return}}
+   const{status:s,data:u}=await api("/rest/v1/productos?id=eq."+p.id,{method:"PATCH",body:JSON.stringify({
+    nombre:q(".f-nombre").value.trim(),precio:parseFloat(q(".f-precio").value),descripcion:q(".f-desc").value,
+    categoria_id:q(".f-cat").value?parseInt(q(".f-cat").value):null,estacion:q(".f-est").value,
+    publicado:q(".f-pub").checked,agotado:q(".f-ago").checked,foto_url})});
+   if(resultado(s,u,"Guardado: "+q(".f-nombre").value))cargarTodo();
+  };
+  q(".b-eliminar").onclick=async()=>{if(!confirm("¿Eliminar platillo "+p.nombre+"?"))return;
+   const{status:s,data:u}=await api("/rest/v1/productos?id=eq."+p.id,{method:"DELETE"});
+   if(resultado(s,u,"Platillo eliminado."))cargarTodo();};
+  cont.appendChild(div);
+ });
+}
+async function cargarEmpleados(){
+ let r=await api("/rest/v1/empleados?select=id,nombre,usuario,rol,activo&order=id");
+ if(r.status>=300)r=await api("/rest/v1/empleados?select=id,usuario,rol,activo&order=id");
+ const cont=$("listaEmpleados");
+ if(r.status>=300||!Array.isArray(r.data)){cont.innerHTML="<p class='err'>Error "+r.status+": "+(r.data?.message||"")+"</p>";return}
+ cont.innerHTML=r.data.length?"":"<p>Sin empleados registrados todavía.</p>";
+ r.data.forEach(e=>{
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<div class="titulo"><strong></strong><span class="badge ${e.activo?"pub":"off"}">${e.activo?"Activo":"Desactivado"}</span></div>
+  <label>Nombre</label><input class="f-nombre">
+  <label>Rol</label><select class="f-rol"><option value="mesero">Mesero</option><option value="cocina">Cocina</option><option value="parrilla">Parrilla</option><option value="caja">Caja</option><option value="gerente">Gerente</option></select>
+  <label class="check"><input type="checkbox" class="f-activo"> Activo (trabaja en el restaurante)</label>
+  <button class="mini b-guardar">Guardar</button>`;
+  const q=s=>div.querySelector(s);
+  div.querySelector("strong").textContent=e.nombre||e.usuario;
+  q(".f-nombre").value=e.nombre||e.usuario;q(".f-rol").value=e.rol;q(".f-activo").checked=!!e.activo;
+  div.querySelectorAll("input,select,button").forEach(el=>el.disabled=!esGerente());
+  q(".b-guardar").onclick=async()=>{
+   let res=await api("/rest/v1/empleados?id=eq."+e.id,{method:"PATCH",body:JSON.stringify({nombre:q(".f-nombre").value.trim(),rol:q(".f-rol").value,activo:q(".f-activo").checked})});
+   if(res.status>=300)res=await api("/rest/v1/empleados?id=eq."+e.id,{method:"PATCH",body:JSON.stringify({rol:q(".f-rol").value,activo:q(".f-activo").checked})});
+   if(resultado(res.status,res.data,"Empleado guardado: "+q(".f-nombre").value))cargarTodo();
+  };
+  cont.appendChild(div);
+ });
+}
+async function cargarMesas(){
+ let r=await api("/rest/v1/mesas?select=id,numero,zona&order=numero");
+ if(r.status>=300)r=await api("/rest/v1/mesas?select=id,numero&order=numero");
+ const cont=$("listaMesas");
+ if(r.status>=300||!Array.isArray(r.data)){cont.innerHTML="<p class='err'>Error "+r.status+": "+(r.data?.message||"")+"</p>";return}
+ cont.innerHTML=r.data.length?"":"<p>Sin mesas todavía.</p>";
+ r.data.forEach(m=>{
+  const div=document.createElement("div");div.className="item";
+  div.innerHTML=`<div class="titulo"><strong>Mesa ${m.numero}</strong>${m.zona?`<span class="badge">${m.zona.replace(/</g,"&lt;")}</span>`:""}</div>
+  <label>Número</label><input class="f-num" type="number" min="1" max="999">
+  <label>Zona</label><input class="f-zona">
+  <div class="row"><button class="mini b-guardar">Guardar</button><button class="mini danger b-eliminar">Eliminar</button></div>`;
+  const q=s=>div.querySelector(s);q(".f-num").value=m.numero;q(".f-zona").value=m.zona||"";
+  div.querySelectorAll("input,button").forEach(el=>el.disabled=!esGerente());
+  q(".b-guardar").onclick=async()=>{
+   let res=await api("/rest/v1/mesas?id=eq."+m.id,{method:"PATCH",body:JSON.stringify({numero:parseInt(q(".f-num").value),zona:q(".f-zona").value.trim()})});
+   if(res.status>=300)res=await api("/rest/v1/mesas?id=eq."+m.id,{method:"PATCH",body:JSON.stringify({numero:parseInt(q(".f-num").value)})});
+   if(resultado(res.status,res.data,"Mesa guardada."))cargarTodo();
+  };
+  q(".b-eliminar").onclick=async()=>{if(!confirm("¿Eliminar mesa "+m.numero+"?"))return;
+   const{status:s,data:u}=await api("/rest/v1/mesas?id=eq."+m.id,{method:"DELETE"});
+   if(resultado(s,u,"Mesa eliminada."))cargarTodo();};
+  cont.appendChild(div);
+ });
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("activa",x===b));
+ ["platillos","categorias","empleados","mesas"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+ window.scrollTo(0,0);
+});
+$("npFoto").onchange=e=>{const f=e.target.files[0];if(f){$("npPreview").src=URL.createObjectURL(f);$("npPreview").classList.remove("hidden")}};
 $("btnLogin").onclick=async()=>{
  $("loginMsg").textContent="Entrando…";$("loginMsg").className="msg";
  try{
@@ -99,20 +282,43 @@ $("btnLogin").onclick=async()=>{
   const data=await r.json();
   if(!r.ok){$("loginMsg").textContent="No se pudo entrar: "+(data.msg||data.message||r.status);$("loginMsg").className="msg err";return}
   sesion=data;localStorage.setItem("samu_admin_sesion",JSON.stringify(sesion));
-  $("loginMsg").textContent="";cargar();
+  $("loginMsg").textContent="";cargarTodo();
  }catch(e){$("loginMsg").textContent="Sin conexión con Supabase. Revisa internet.";$("loginMsg").className="msg err";}
 };
 $("btnSalir").onclick=async()=>{
  try{await api("/auth/v1/logout",{method:"POST"})}catch(e){}
- sesion=null;localStorage.removeItem("samu_admin_sesion");cargar();
+ sesion=null;localStorage.removeItem("samu_admin_sesion");cargarTodo();
 };
-$("btnAgregar").onclick=async()=>{
- const nombre=$("nuevoNombre").value.trim(),precio=parseFloat($("nuevoPrecio").value);
- if(!nombre||isNaN(precio)){$("msg").textContent="Escribe nombre y precio.";$("msg").className="msg err";return}
- const{status:s,data}=await api("/rest/v1/productos",{method:"POST",body:JSON.stringify({restaurante_id:miRest,nombre,precio,publicado:false})});
- $("msg").textContent=s>=300?("Rechazado por servidor "+s+": "+(data?.message||"")+" ("+(data?.code||"")+")"):"Platillo agregado como borrador.";
- $("msg").className="msg "+(s>=300?"err":"ok"); if(s<300){$("nuevoNombre").value="";$("nuevoPrecio").value="";cargar();}
+$("btnAgregarPlatillo").onclick=async()=>{
+ const nombre=$("npNombre").value.trim(),precio=parseFloat($("npPrecio").value);
+ if(!nombre||isNaN(precio)){msg("Escribe nombre y precio del platillo.",false);return}
+ let foto_url="";const f=$("npFoto").files[0];
+ if(f){try{msg("Subiendo foto…",true);foto_url=await subirFoto(f)}catch(e){msg(e.message,false);return}}
+ const{status:s,data}=await api("/rest/v1/productos",{method:"POST",body:JSON.stringify({
+  restaurante_id:miRest,nombre,precio,descripcion:$("npDesc").value,
+  categoria_id:$("npCategoria").value?parseInt($("npCategoria").value):null,
+  estacion:$("npEstacion").value,publicado:$("npPublicado").checked,foto_url})});
+ if(resultado(s,data,$("npPublicado").checked?"Platillo agregado y publicado en el menú.":"Platillo agregado como borrador (cliente no lo ve).")){
+  $("npNombre").value="";$("npPrecio").value="";$("npDesc").value="";$("npFoto").value="";$("npPreview").classList.add("hidden");$("npPublicado").checked=false;cargarTodo();}
 };
-cargar();
+$("btnAgregarCategoria").onclick=async()=>{
+ const nombre=$("ncNombre").value.trim();if(!nombre){msg("Escribe el nombre de la categoría.",false);return}
+ const{status:s,data}=await api("/rest/v1/categorias",{method:"POST",body:JSON.stringify({restaurante_id:miRest,nombre,orden:parseInt($("ncOrden").value)||0})});
+ if(resultado(s,data,"Categoría agregada: "+nombre)){$("ncNombre").value="";cargarTodo();}
+};
+$("btnAgregarEmpleado").onclick=async()=>{
+ const nombre=$("neNombre").value.trim();if(!nombre){msg("Escribe el nombre del empleado.",false);return}
+ const usuario=nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"")+"."+Date.now().toString(36);
+ let res=await api("/rest/v1/empleados",{method:"POST",body:JSON.stringify({restaurante_id:miRest,nombre,usuario,rol:$("neRol").value,activo:true})});
+ if(res.status>=300)res=await api("/rest/v1/empleados",{method:"POST",body:JSON.stringify({restaurante_id:miRest,usuario,rol:$("neRol").value,activo:true,pw_hash:"PENDIENTE-ACTIVACION",salt:"PENDIENTE-ACTIVACION"})});
+ if(resultado(res.status,res.data,"Empleado registrado: "+nombre+" ("+$("neRol").value+"). Su acceso de entrada lo activa el administrador del sistema.")){$("neNombre").value="";cargarTodo();}
+};
+$("btnAgregarMesa").onclick=async()=>{
+ const numero=parseInt($("nmNumero").value);if(!numero){msg("Escribe el número de mesa.",false);return}
+ let res=await api("/rest/v1/mesas",{method:"POST",body:JSON.stringify({restaurante_id:miRest,numero,zona:$("nmZona").value.trim()})});
+ if(res.status>=300)res=await api("/rest/v1/mesas",{method:"POST",body:JSON.stringify({restaurante_id:miRest,numero})});
+ if(resultado(res.status,res.data,"Mesa "+numero+" agregada.")){$("nmNumero").value="";$("nmZona").value="";cargarTodo();}
+};
+cargarTodo();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script></body></html>
